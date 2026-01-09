@@ -1,0 +1,174 @@
+📁 Inventory Monitor Bot - File Structure
+==========================================
+
+inventory-monitor/                  (Your GitHub repository root)
+│
+├── 📄 START_HERE.md               ⭐ READ THIS FIRST!
+│   └── Quick overview, setup steps, cost breakdown
+│
+├── 📄 README.md                   📚 Full documentation
+│   └── Complete guide, features, troubleshooting
+│
+├── 📄 SETUP_GUIDE.md              🔧 Age gates & CAPTCHA details
+│   └── Deep dive on bypassing protections
+│
+├── 📄 FILE_STRUCTURE.txt          📋 This file
+│   └── Visual overview of all files
+│
+├── 🐍 inventory_monitor.py        🤖 MAIN BOT SCRIPT
+│   └── The core bot that scrapes websites
+│
+├── 🐍 test_telegram.py            🧪 Telegram test script
+│   └── Run locally to verify Telegram setup
+│
+├── 📄 requirements.txt            📦 Python dependencies
+│   └── List of packages to install
+│
+├── 📄 .gitignore                  🚫 Git ignore rules
+│   └── Files to exclude from version control
+│
+├── 📁 .github/                    ⚙️ GitHub Actions config
+│   └── workflows/
+│       └── 📄 monitor.yml         ⏰ Hourly automation schedule
+│
+└── 📊 inventory.db                💾 SQLite database
+    └── Created on first run, tracks all products
+
+
+WHAT EACH FILE DOES:
+====================
+
+START_HERE.md
+→ Your entry point. Read this first for quick setup.
+
+README.md
+→ Complete documentation with all features and setup.
+
+SETUP_GUIDE.md
+→ Explains age verification bypass and CAPTCHA solving options.
+
+inventory_monitor.py
+→ The actual bot code. Handles:
+  • Web scraping (BeautifulSoup + Playwright)
+  • Database management (SQLite)
+  • Telegram notifications
+  • Age gate bypassing
+  • Anti-bot detection evasion
+
+test_telegram.py
+→ Quick test script to verify your Telegram bot works.
+  Usage: python test_telegram.py
+
+requirements.txt
+→ Python packages the bot needs:
+  • requests (HTTP requests)
+  • beautifulsoup4 (HTML parsing)
+  • playwright (JavaScript sites & automation)
+  • lxml (Fast HTML parsing)
+
+.github/workflows/monitor.yml
+→ GitHub Actions configuration:
+  • Runs every hour automatically
+  • Installs dependencies
+  • Runs the bot
+  • Commits database changes
+
+.gitignore
+→ Tells git what NOT to track:
+  • Python cache files
+  • Virtual environments
+  • IDE configs
+
+inventory.db
+→ SQLite database (created automatically):
+  • products table: All products ever seen
+  • scan_history table: Log of all scans
+
+
+SETUP CHECKLIST:
+================
+
+□ Read START_HERE.md
+□ Create Telegram bot (get token & chat ID)
+□ Create GitHub repository
+□ Upload all these files to GitHub
+□ Add Telegram secrets to GitHub
+□ Enable GitHub Actions
+□ Test the bot (Actions → Run workflow)
+□ Wait for first notification!
+
+
+FOLDER TO UPLOAD:
+=================
+
+Take this entire folder and:
+1. Copy it to your computer
+2. Navigate to it in terminal
+3. Run these commands:
+
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git remote add origin YOUR_GITHUB_REPO_URL
+   git push -u origin main
+
+4. Then add secrets in GitHub Settings
+5. Enable Actions
+6. Done!
+
+
+SIZE ESTIMATE:
+==============
+
+Total files: ~15 KB (very small!)
+Database: Grows over time (~1-5 MB typical)
+GitHub free tier: 500 MB (plenty of space)
+
+
+MODIFICATION TIPS:
+==================
+
+Want to change check frequency?
+→ Edit .github/workflows/monitor.yml (line 5)
+
+Want to add/remove websites?
+→ Edit inventory_monitor.py (WEBSITES list, ~line 20)
+
+Want different notification format?
+→ Edit inventory_monitor.py (TelegramNotifier class, ~line 170)
+
+Want to test locally first?
+→ python test_telegram.py
+→ python inventory_monitor.py
+
+
+DEPENDENCIES INSTALLATION:
+==========================
+
+Local testing:
+  pip install -r requirements.txt
+  playwright install chromium
+
+GitHub Actions:
+  → Installs automatically, no action needed!
+
+
+IMPORTANT FILES TO KEEP:
+========================
+
+✅ Must keep:
+  • inventory_monitor.py (the bot)
+  • requirements.txt (dependencies)
+  • .github/workflows/monitor.yml (schedule)
+
+⚠️  Important but can regenerate:
+  • README.md (documentation)
+  • START_HERE.md (guide)
+
+📊 Data files (generated):
+  • inventory.db (created on first run)
+
+
+That's everything! 🚀
+
+Next step: Open START_HERE.md
